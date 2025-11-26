@@ -1,0 +1,19 @@
+-- +goose Up
+-- +goose StatementBegin
+CREATE TABLE IF NOT EXISTS subscriptions (
+     id SERIAL PRIMARY KEY,
+     service_name VARCHAR(255) NOT NULL,
+     price INTEGER NOT NULL CHECK (price >= 0),
+     user_id UUID NOT NULL,
+     start_date DATE NOT NULL,
+     end_date DATE
+);
+
+CREATE INDEX IF NOT EXISTS subscriptions_user_id_idx ON subscriptions (user_id);
+-- +goose StatementEnd
+
+-- +goose Down
+-- +goose StatementBegin
+DROP INDEX IF EXISTS subscriptions_user_id_idx;
+DROP TABLE IF EXISTS subscriptions;
+-- +goose StatementEnd
